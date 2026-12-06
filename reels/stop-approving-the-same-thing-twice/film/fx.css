@@ -1,19 +1,19 @@
 @font-face { font-family: "Montserrat"; font-weight: 900; src: url("assets/Montserrat-900.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 700; src: url("assets/Inter-700.woff2") format("woff2"); }
 @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/Caveat-700.woff2") format("woff2"); }
-html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #15110d; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #130e2b; }
 .bg { position: absolute; inset: 0; }
 /* the caption: complete, white, calm; rule and exception in orange */
 .cap {
   position: absolute; left: 86px; width: 864px; text-align: center;
   font: 700 66px/1.18 "Inter"; color: #ffffff; letter-spacing: -0.005em;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); text-wrap: balance;
 }
 .cap span { display: inline-block; opacity: 0; }
 .cap .hl { color: #ff9f1c; }
 .icon { position: absolute; left: 50%; transform: translateX(-50%); overflow: visible; }
 .icon path, .icon circle, .icon rect {
-  fill: none; stroke: #f3e7d6; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round;
+  fill: none; stroke: #efe9ff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 1; stroke-dashoffset: 1;
 }
 .icon .warm { stroke: #ff9f1c; }

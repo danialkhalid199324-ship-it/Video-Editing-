@@ -10,6 +10,7 @@
   }
   .title span { display: inline-block; opacity: 0; }
   .title .o { color: #ff9f1c; }
+  .series { position: absolute; left: 110px; width: 860px; top: 1180px; text-align: center; font: 700 40px/1 "Inter"; letter-spacing: 0.22em; color: #c9bcff; opacity: 0; }
   .rule { position: absolute; left: 390px; top: 1130px; width: 300px; height: 7px; border-radius: 4px; background: #ff9f1c; transform-origin: 0 50%; transform: scaleX(0); }
 </style>
 </head>
@@ -17,16 +18,18 @@
 <div class="bg"></div>
 <div class="title"><span data-at="0.1">Stop</span> <span data-at="0.2">approving</span> <span data-at="0.35">the</span> <span data-at="0.45">same</span> <span data-at="0.55">thing</span> <span class="o" data-at="0.7">twice.</span></div>
 <div class="rule"></div>
+<div class="series">FOUNDER NOTES · #1</div>
 <script type="module">
   import { words, light, prog, easeOut, fontsReady } from "./fx.js";
-  const bg = document.querySelector(".bg"), title = document.querySelector(".title"), rule = document.querySelector(".rule");
+  const bg = document.querySelector(".bg"), title = document.querySelector(".title"), rule = document.querySelector(".rule"), series = document.querySelector(".series");
   window.film = {
-    duration: 2.2,
+    duration: 2.0,
     ready: fontsReady(),
     frame(t) {
-      light(bg, t, 2.2);
+      light(bg, t, 2.0);
       words(title, t);
       rule.style.transform = `scaleX(${easeOut(prog(t, 0.9, 0.45))})`;
+      series.style.opacity = easeOut(prog(t, 1.15, 0.4));
     },
   };
 </script>

@@ -63,3 +63,22 @@ bring you in. Start with one decision this week.
 ## Hand-off
 Send the talking-head takes (A), the pen-and-paper takes (B) and their natural audio. The edit will use only that
 footage and audio, plus the notification graphic.
+
+
+---
+
+## Version 2 — Founder Notes #1 (faceless, built in code)
+
+Rendered: `exports/founder-notes-01-stop-approving-twice-9x16.mp4` (25 s, 1080 × 1920). Project: `film/`.
+First person, as a training-business founder; purple and orange to sit with GTA's colours, with no company name or logo.
+
+> My team kept asking me the same question: "A student wants an extension. Can we approve it?" So I wrote down how I
+> decide. Up to seven days, the trainer approves it. Longer than that, they bring it to me. Now I only see the hard
+> ones. Pick one decision this week. Write the **rule**, and write the **exception**.
+
+Page: **Trainer decides** (up to 7 days) | **Bring it to me** (longer than 7 days). End card: the title and
+"FOUNDER NOTES · #1".
+
+**Post caption (v2):** My team kept asking me to approve the same thing: student extensions. So I wrote down how I
+decide: up to 7 days, the trainer approves it; longer than that, it comes to me. Now I only see the hard ones. Pick one
+decision you keep making this week, and write the rule and the exception.

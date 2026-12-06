@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fx.css">
+<style>
+  .icon { top: 600px; width: 320px; height: 320px; }
+  .cap { top: 1040px; font-size: 76px; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<svg class="icon" viewBox="0 0 320 320" aria-hidden="true"><circle pathLength="1" data-at="0.05" data-dur="0.7" cx="160" cy="160" r="120"/><path class="warm" pathLength="1" data-at="0.5" data-dur="0.45" d="M130 115 L165 90 L165 235 M130 235 L200 235"/></svg>
+<div class="cap"><span data-at="0.12">Pick</span> <span data-at="0.25">one</span> <span data-at="0.38">decision</span> <span data-at="0.51">this</span> <span data-at="0.64">week.</span></div>
+<script type="module">
+  import { words, draw, light, prog, fontsReady } from "./fx.js";
+  const bg = document.querySelector(".bg"), cap = document.querySelector(".cap"), icon = document.querySelector(".icon");
+  window.film = {
+    duration: 2.2,
+    ready: fontsReady(),
+    frame(t) {
+      light(bg, t, 2.2);
+      draw(icon, t);
+      words(cap, t);
+      icon.style.transform = `translateX(-50%) scale(${1 + 0.03 * prog(t, 0, 2.2)})`;
+    },
+  };
+</script>
+</body>
+</html>

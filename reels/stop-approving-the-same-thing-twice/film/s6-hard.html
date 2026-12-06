@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fx.css">
+<style>
+  .icon { top: 600px; width: 320px; height: 320px; }
+  .cap { top: 1040px; font-size: 76px; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<svg class="icon" viewBox="0 0 320 320" aria-hidden="true"><path pathLength="1" data-at="0.05" data-dur="0.6" d="M40 170 L90 80 L230 80 L280 170 L280 260 L40 260 Z"/><path pathLength="1" data-at="0.4" data-dur="0.4" d="M40 170 L115 170 L135 205 L185 205 L205 170 L280 170"/><rect class="warm" pathLength="1" data-at="0.75" data-dur="0.4" x="115" y="105" width="90" height="45" rx="8"/></svg>
+<div class="cap"><span data-at="0.12">Now</span> <span data-at="0.25">I</span> <span data-at="0.38">only</span> <span data-at="0.51">see</span> <span data-at="0.64">the</span> <span data-at="0.77">hard</span> <span data-at="0.90">ones.</span></div>
+<script type="module">
+  import { words, draw, light, prog, fontsReady } from "./fx.js";
+  const bg = document.querySelector(".bg"), cap = document.querySelector(".cap"), icon = document.querySelector(".icon");
+  window.film = {
+    duration: 2.2,
+    ready: fontsReady(),
+    frame(t) {
+      light(bg, t, 2.2);
+      draw(icon, t);
+      words(cap, t);
+      icon.style.transform = `translateX(-50%) scale(${1 + 0.03 * prog(t, 0, 2.2)})`;
+    },
+  };
+</script>
+</body>
+</html>

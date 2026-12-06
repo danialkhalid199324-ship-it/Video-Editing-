@@ -26,6 +26,6 @@ export function draw(root, t) {
 export function light(el, t, dur) {
   const x = -8 + 6 * (t / dur);
   el.style.background =
-    `radial-gradient(120% 70% at ${x}% 42%, rgba(255, 168, 92, 0.30), rgba(255, 168, 92, 0) 62%),` +
-    `radial-gradient(80% 50% at 110% 90%, rgba(120, 70, 40, 0.18), rgba(0,0,0,0) 70%), #15110d`;
+    `radial-gradient(120% 70% at ${x}% 42%, rgba(123, 77, 255, 0.38), rgba(123, 77, 255, 0) 62%),` +
+    `radial-gradient(80% 50% at 110% 92%, rgba(255, 159, 28, 0.14), rgba(0,0,0,0) 70%), #130e2b`;
 }
