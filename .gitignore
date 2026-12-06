@@ -10,3 +10,4 @@ sfx-library/recorded/**/*.flac
 .claude/skills/real-sfx/library_index.json
 openfilm/*/assets/gta-talking-head.mp4
 openfilm/*/.film/
+reels/*/film/.film/
