@@ -100,3 +100,16 @@ first-person story.
 kept asking me to approve the same thing, student extensions. So I wrote down how I decide: up to 7 days, the trainer
 approves it; longer than that, it comes to me. Now I only see the hard ones. Pick one decision you keep making this
 week, and write the rule and the exception.
+
+
+---
+
+## Version 4 — Founder Notes #1, tighter (current)
+
+Rendered: `exports/founder-notes-01-v4-9x16.mp4` (25 s, 1080 × 1920). Same story as v3, with two changes:
+- **End card carries the takeaway:** "Write the **rule**. / Write the **exception**." above the orange bar and
+  "FOUNDER NOTES · #1", so the decision is on screen in the last frame (and the thumbnail if it lands there).
+- **Fewer words on screen:** "That was me." cut; the question is just "Can we approve this student's extension?";
+  "Up to 7 days: the trainer approves." and "Longer than that: it comes to me."
+
+Post caption: as v3.
