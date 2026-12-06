@@ -16,13 +16,13 @@
   import { words, draw, light, prog, fontsReady } from "./fx.js";
   const bg = document.querySelector(".bg"), cap = document.querySelector(".cap"), icon = document.querySelector(".icon");
   window.film = {
-    duration: 2.2,
+    duration: 1.8,
     ready: fontsReady(),
     frame(t) {
-      light(bg, t, 2.2);
+      light(bg, t, 1.8);
       draw(icon, t);
       words(cap, t);
-      icon.style.transform = `translateX(-50%) scale(${1 + 0.03 * prog(t, 0, 2.2)})`;
+      icon.style.transform = `translateX(-50%) scale(${1 + 0.03 * prog(t, 0, 1.8)})`;
     },
   };
 </script>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fx.css">
+<style>
+  .clock { position: absolute; left: 50%; top: 470px; width: 300px; height: 300px; transform: translateX(-50%); overflow: visible; }
+  .clock circle { fill: none; stroke: #efe9ff; stroke-width: 7; }
+  .clock .hand { stroke: #efe9ff; stroke-width: 8; stroke-linecap: round; }
+  .clock .fast { stroke: #c9bcff; stroke-width: 6; }
+  .clock .person { fill: none; stroke: #c9bcff; stroke-width: 6; stroke-linecap: round; }
+  .head {
+    position: absolute; left: 86px; width: 864px; top: 860px; text-align: center; text-wrap: balance;
+    font: 900 84px/1.1 "Montserrat"; color: #ffffff; letter-spacing: -0.01em;
+  }
+  .head span { display: inline-block; }
+  .head .lilac { color: #c9bcff; }
+  .src { position: absolute; left: 86px; width: 864px; top: 1260px; text-align: center; font: 700 34px/1.3 "Inter"; color: rgba(201, 188, 255, 0.85); opacity: 0; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<svg class="clock" viewBox="0 0 300 300" aria-hidden="true">
+  <circle cx="150" cy="150" r="130"/>
+  <line class="hand" id="hour" x1="150" y1="150" x2="150" y2="85"/>
+  <line class="hand fast" id="minute" x1="150" y1="150" x2="150" y2="45"/>
+  <circle cx="150" cy="150" r="9" style="fill:#efe9ff;stroke:none"/>
+</svg>
+<!-- the headline is on screen from the first frame, so the cover reads -->
+<div class="head"><span>Australian</span> <span>small</span> <span>businesses</span> <span>are</span> <span>running</span> <span>on</span> <span class="lilac">owner</span> <span class="lilac">time.</span></div>
+<div class="src">Source: COSBOA &amp; Square small-business report</div>
+<script type="module">
+  import { light, prog, easeOut, fontsReady } from "./fx.js";
+  const bg = document.querySelector(".bg"), src = document.querySelector(".src");
+  const hour = document.getElementById("hour"), minute = document.getElementById("minute");
+  const head = document.querySelector(".head");
+  window.film = {
+    duration: 2.8,
+    ready: fontsReady(),
+    frame(t) {
+      light(bg, t, 2.8);
+      // the minute hand races round: hours slipping away
+      minute.setAttribute("transform", `rotate(${360 * 1.5 * easeOut(prog(t, 0, 2.6))} 150 150)`);
+      hour.setAttribute("transform", `rotate(${45 * easeOut(prog(t, 0, 2.6))} 150 150)`);
+      src.style.opacity = easeOut(prog(t, 0.6, 0.4));
+      head.style.transform = `scale(${1 + 0.02 * prog(t, 0, 2.8)})`;
+    },
+  };
+</script>
+</body>
+</html>

@@ -45,7 +45,7 @@
   <rect x="20" y="40" width="30" height="40" rx="8" fill="#ff9f1c"/>
 </svg>
 <div class="sidelight"></div>
-<div class="cap"><span data-at="0.2">Write</span> <span data-at="0.35">the</span> <span class="hl" data-at="0.5">rule,</span> <span data-at="2.1">and</span> <span data-at="2.25">write</span> <span data-at="2.4">the</span> <span class="hl" data-at="2.55">exception.</span></div>
+<div class="cap"><span data-at="0.15">Write</span> <span data-at="0.3">the</span> <span class="hl" data-at="0.45">rule,</span> <span data-at="1.85">and</span> <span data-at="2.0">write</span> <span data-at="2.15">the</span> <span class="hl" data-at="2.3">exception.</span></div>
 <script type="module">
   import { prog, easeInOut, easeOut, words, fontsReady } from "./fx.js";
   const $ = (s) => document.querySelector(s);
@@ -55,9 +55,9 @@
   const PX = 90, PY = 250;
   const tip = (x, y, tilt) => { pen.style.transform = `translate(${x - 6}px, ${y - 410}px) rotate(${tilt}deg)`; };
   // the timeline of the hand (page time): line, "Team decides" on "rule", "Bring it to me" on "exception"
-  const LINE = [0.1, 0.7], TEAM = [0.5, 1.1], U1 = [1.65, 0.3], ME = [2.5, 1.15], U2 = [3.7, 0.3];
+  const LINE = [0.1, 0.6], TEAM = [0.45, 1.0], U1 = [1.5, 0.25], ME = [2.25, 1.05], U2 = [3.35, 0.25];
   window.film = {
-    duration: 4.8,
+    duration: 4.4,
     ready: fontsReady(),
     frame(t) {
       const pl = easeInOut(prog(t, ...LINE)), pt = prog(t, ...TEAM), pm = prog(t, ...ME);
@@ -66,8 +66,8 @@
       u2.style.strokeDashoffset = 1 - easeOut(prog(t, ...U2));
       team.style.clipPath = `inset(0 ${100 - 100 * pt}% 0 0)`;
       me.style.clipPath = `inset(0 ${100 - 100 * pm}% 0 0)`;
-      teamSub.style.opacity = easeOut(prog(t, 1.75, 0.35));
-      meSub.style.opacity = easeOut(prog(t, 3.8, 0.35));
+      teamSub.style.opacity = easeOut(prog(t, 1.55, 0.3));
+      meSub.style.opacity = easeOut(prog(t, 3.4, 0.3));
       // the pen follows whatever is being drawn, with a little up-and-down for handwriting
       const wob = (k) => 8 * Math.sin(k * 40);
       let x, y, tilt = 18, show = 1;

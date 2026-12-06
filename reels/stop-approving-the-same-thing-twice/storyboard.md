@@ -82,3 +82,21 @@ Page: **Trainer decides** (up to 7 days) | **Bring it to me** (longer than 7 day
 **Post caption (v2):** My team kept asking me to approve the same thing: student extensions. So I wrote down how I
 decide: up to 7 days, the trainer approves it; longer than that, it comes to me. Now I only see the hard ones. Pick one
 decision you keep making this week, and write the rule and the exception.
+
+
+---
+
+## Version 3 — Founder Notes #1, research-led (current)
+
+Rendered: `exports/founder-notes-01-owner-time-9x16.mp4` (25 s, 1080 × 1920). Opens on a research hook, then the
+first-person story.
+
+> [Hook] Australian small businesses are running on owner time. (Source: COSBOA & Square small-business report)
+> That was me. My team kept asking me the same question: "A student wants an extension. Can we approve it?" So I wrote
+> down how I decide. Up to seven days, the trainer approves it. Longer than that, they bring it to me. Now I only see
+> the hard ones. Pick one decision this week. Write the **rule**, and write the **exception**.
+
+**Post caption (v3):** Australian small businesses are running on owner time (COSBOA & Square). That was me: my team
+kept asking me to approve the same thing, student extensions. So I wrote down how I decide: up to 7 days, the trainer
+approves it; longer than that, it comes to me. Now I only see the hard ones. Pick one decision you keep making this
+week, and write the rule and the exception.

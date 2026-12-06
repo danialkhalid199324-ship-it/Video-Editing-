@@ -23,13 +23,13 @@
   import { words, light, prog, easeOut, fontsReady } from "./fx.js";
   const bg = document.querySelector(".bg"), title = document.querySelector(".title"), rule = document.querySelector(".rule"), series = document.querySelector(".series");
   window.film = {
-    duration: 2.0,
+    duration: 1.6,
     ready: fontsReady(),
     frame(t) {
-      light(bg, t, 2.0);
+      light(bg, t, 1.6);
       words(title, t);
-      rule.style.transform = `scaleX(${easeOut(prog(t, 0.9, 0.45))})`;
-      series.style.opacity = easeOut(prog(t, 1.15, 0.4));
+      rule.style.transform = `scaleX(${easeOut(prog(t, 0.75, 0.4))})`;
+      series.style.opacity = easeOut(prog(t, 0.95, 0.35));
     },
   };
 </script>
