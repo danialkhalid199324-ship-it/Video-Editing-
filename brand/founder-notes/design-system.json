@@ -1,0 +1,14 @@
+{"v": 3, "layout": "files", "createdOnFiles": {"v": 1, "at": "2026-12-08T16:32:37Z"},
+ "title": "Founder Notes", "namespace": "FounderNotes", "libraries": [],
+ "sections": {}, "groups": ["Examples"],
+ "assetGroups": {"Examples": {"name": "Examples", "tile": "m",
+   "order": ["founder-notes-01-v4.mp4", "fn01-hook.jpg", "fn01-notifications.jpg", "fn01-rule.jpg", "fn01-page.jpg", "fn01-end-card.jpg"],
+   "files": {
+    "founder-notes-01-v4.mp4": {"name": "founder-notes-01-v4.mp4", "blob": "1a38bb9e1e92332f920d7e0a92398a24", "size": 5027609, "type": "video/mp4"},
+    "fn01-hook.jpg": {"name": "fn01-hook.jpg", "blob": "297cbc2e876f9fb294f8b1e5ef3575f9", "size": 21616, "type": "image/jpeg"},
+    "fn01-notifications.jpg": {"name": "fn01-notifications.jpg", "blob": "2ce6b380566ca659efdc97d96ee68b4e", "size": 21626, "type": "image/jpeg"},
+    "fn01-rule.jpg": {"name": "fn01-rule.jpg", "blob": "6419a63cf5a792cee0d3b35b9ee683a4", "size": 11312, "type": "image/jpeg"},
+    "fn01-page.jpg": {"name": "fn01-page.jpg", "blob": "aff56fe5a41aea86376941cf830d59c3", "size": 20904, "type": "image/jpeg"},
+    "fn01-end-card.jpg": {"name": "fn01-end-card.jpg", "blob": "34020f1373b259f515e3d1ebc81918fd", "size": 15181, "type": "image/jpeg"}}}},
+ "blobs": {}, "docs": {"sections": []},
+ "lastChange": {"by": "Claude", "at": "2026-12-08T16:32:37Z", "via": "Claude Code", "note": "First version, built from Founder Notes #1"}}

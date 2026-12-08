@@ -1,0 +1,51 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Founder Notes</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--night); color: var(--white); font-family: var(--font-text); overflow: hidden; }
+  .cover { position: relative; height: 288px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .art svg { display: block; width: 480px; height: 288px; }
+  .violet { fill: var(--violet); }
+  .paper { fill: var(--paper); }
+  .orange { fill: var(--orange); }
+  .lilac { fill: var(--lilac); }
+  .rule { stroke: var(--paper-shade); stroke-width: 2; }
+  .pen { stroke: var(--pen-ink); stroke-width: 4; stroke-linecap: round; }
+  .words { position: absolute; left: 40px; bottom: 36px; max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 96px; line-height: .95; letter-spacing: -.02em; color: var(--white); }
+  .tag { margin: 12px 0 0 4px; font-size: 14px; line-height: 20px; color: var(--lilac); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      violet 152×312 slab bled off the top (the series' card and glyph colour) · paper 200×208 (the written page) · orange 128×8 bar (the end-card bar) · lilac 64×64 tile — about a third of 960×288
+  arrangement one tall violet slab with the page beside it and two satellites, as an end card composes: page above, bar under it
+  pattern     a literal motif, the divided page: four faint ruled lines across the paper and one pen-ink line down its middle — the "rule | exception" split every episode writes
+  scales      card-side-like gutters of 24; corners radius-glyph (22) on slab and tile, radius-paper (10) on the page, radius-bar (4) on the bar
+-->
+<rect class="violet" x="24" y="-24" width="152" height="312" rx="22"/>
+<rect class="paper" x="200" y="32" width="200" height="208" rx="10"/>
+<line class="rule" x1="216" y1="84" x2="384" y2="84"/>
+<line class="rule" x1="216" y1="124" x2="384" y2="124"/>
+<line class="rule" x1="216" y1="164" x2="384" y2="164"/>
+<line class="rule" x1="216" y1="204" x2="384" y2="204"/>
+<line class="pen" x1="300" y1="52" x2="300" y2="220"/>
+<rect class="orange" x="200" y="256" width="128" height="8" rx="4"/>
+<rect class="lilac" x="424" y="32" width="64" height="64" rx="22"/>
+</svg>
+</div>
+<div class="words">
+  <h1 class="name">Founder Notes</h1>
+  <p class="tag">One practical fix per episode, from a training-business founder.</p>
+</div>
+</div>
+</body>
+</html>

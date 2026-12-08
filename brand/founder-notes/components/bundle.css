@@ -1,0 +1,17 @@
+/* Founder Notes: a 1080×1920 video frame shown at quarter size. Scenes are authored in video px. */
+.fn-row { display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; background: transparent; }
+.fn-stage { width: 270px; height: 480px; overflow: hidden; border-radius: 12px; position: relative; flex: none; }
+.fn-frame { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(0.25); transform-origin: 0 0; overflow: hidden;
+  background: radial-gradient(120% 70% at -5% 42%, rgba(123, 77, 255, 0.38), rgba(123, 77, 255, 0) 62%),
+              radial-gradient(80% 50% at 110% 92%, rgba(255, 159, 28, 0.14), rgba(0, 0, 0, 0) 70%), var(--night); }
+.fn-label { font: 600 13px/1.4 system-ui, sans-serif; color: var(--lilac); margin-top: 6px; }
+.fn-cap { position: absolute; left: var(--safe-side); width: 864px; text-align: center; text-wrap: balance;
+  font-family: var(--font-text); font-weight: 700; font-size: 66px; line-height: 1.18; letter-spacing: -0.005em;
+  color: var(--white); text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); }
+.fn-cap.statement { font-size: 76px; top: var(--statement-top); }
+.fn-cap.low { top: var(--caption-low); }
+.fn-o { color: var(--orange); }
+.fn-dim { opacity: 0; }
+.fn-icon { position: absolute; left: 380px; top: var(--icon-top); width: 320px; height: 320px; overflow: visible; }
+.fn-icon path, .fn-icon circle, .fn-icon rect { fill: none; stroke: var(--lilac-pale); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.fn-icon .warm { stroke: var(--orange); }

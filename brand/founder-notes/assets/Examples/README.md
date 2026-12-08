@@ -1,0 +1,1 @@
+Founder Notes #1, v4 (25 s, 1080 × 1920), and five stills at half size: hook (1.5 s), notifications (4.5 s), rule (11.5 s), page (22.8 s) and end card (24.9 s). These are the reference for new episodes.
