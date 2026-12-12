@@ -81,3 +81,6 @@ Brand kit: `brand/founder-notes/` (page: https://claude.ai/artifact/YKMCco1sbVky
 |---|---|
 | `exports/founder-notes-01-ndis-5-dates-9x16.mp4` | **Approved — this is Founder Notes #1.** Useful, fact-checked information (NDIS changes, 5 dates), one timeline stop per date, calm reassurance, dates written down, short takeaway end card. Use as the reference for the series. |
 | `exports/founder-notes-01-v4-9x16.mp4` and earlier "Stop approving the same thing twice" versions | **Not liked — don't build on it.** Not posted as part of the series. |
+
+Trials kept for reference, not used: `exports/trial-ndis-scene1-staged-9x16.mp4` (scene 1 built top-down, icon first).
+Decision: keep the original. Show the date on the cut, don't open a scene on a near-empty frame.
