@@ -72,3 +72,12 @@ From the 15-second preview (`exports/gta-preview-15s-9x16.mp4`, awaiting approva
 |---|---|
 | `exports/gta-qualification-edit.mp4` | Full 20.8 s AI Producer edit in the YouTube reference's style, brand colours, voice cleaned |
 | `exports/gta-preview-15s-9x16.mp4` | Clean 14.7 s preview: full spoken line, captions, two punch-ins, 2 s logo ending |
+
+## Founder Notes series (text-led, faceless)
+
+Brand kit: `brand/founder-notes/` (page: https://claude.ai/artifact/YKMCco1sbVkyWq153r7K9C).
+
+| File | Verdict |
+|---|---|
+| `exports/founder-notes-01-ndis-5-dates-9x16.mp4` | **Approved — this is Founder Notes #1.** Useful, fact-checked information (NDIS changes, 5 dates), one timeline stop per date, calm reassurance, dates written down, short takeaway end card. Use as the reference for the series. |
+| `exports/founder-notes-01-v4-9x16.mp4` and earlier "Stop approving the same thing twice" versions | **Not liked — don't build on it.** Not posted as part of the series. |
