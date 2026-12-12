@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="date.css">
+</head>
+<body>
+<div class="bg"></div>
+<!-- date 1 of 5: the timeline at the top moves one stop each scene -->
+<div class="tl"><div class="track"></div><div class="fill"></div></div>
+<svg class="icon" viewBox="0 0 260 260" aria-hidden="true"><rect pathLength="1" data-at="0.15" data-dur="0.6" x="60" y="30" width="150" height="190" rx="18"/><path pathLength="1" data-at="0.45" data-dur="0.35" d="M95 85 L175 85 M95 125 L175 125 M95 165 L145 165"/><path class="warm" pathLength="1" data-at="0.75" data-dur="0.5" d="M232 150 A 50 50 0 1 1 196 102 M196 102 L196 80 M196 102 L218 104"/></svg>
+<div class="when">1 February 2027</div>
+<div class="topic">Plan renewals</div>
+<div class="body cap"><div class="p"><span data-at="0.75">Plan</span> <span data-at="0.85">due</span> <span data-at="0.95">for</span> <span data-at="1.05">reassessment?</span> <span data-at="1.15">You'll</span> <span data-at="1.25">get</span> <span data-at="1.35">a</span> <span data-at="1.45">renewed</span> <span data-at="1.55">plan.</span></div><div class="p"><span data-at="2.00">Unspent</span> <span data-at="2.10">funds</span> <span data-at="2.20">won't</span> <span class="hl" data-at="2.30">carry</span> <span class="hl" data-at="2.40">over.</span> <span data-at="2.50">Some</span> <span data-at="2.60">budgets</span> <span data-at="2.70">will</span> <span data-at="2.80">be</span> <span data-at="2.90">reset.</span></div></div>
+<script type="module">
+  import { words, draw, light, fontsReady } from "./fx.js";
+  import { timeline } from "./date.js";
+  const bg = document.querySelector(".bg"), body = document.querySelector(".body"), icon = document.querySelector(".icon");
+  const tl = timeline(document.querySelector(".tl"), 1);
+  window.film = {
+    duration: 6.5,
+    ready: fontsReady(),
+    frame(t) { light(bg, t, 6.5); tl(t); draw(icon, t); words(body, t); },
+  };
+</script>
+</body>
+</html>

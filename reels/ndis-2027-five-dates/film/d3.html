@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="date.css">
+</head>
+<body>
+<div class="bg"></div>
+<!-- date 3 of 5: the timeline at the top moves one stop each scene -->
+<div class="tl"><div class="track"></div><div class="fill"></div></div>
+<svg class="icon" viewBox="0 0 260 260" aria-hidden="true"><path pathLength="1" data-at="0.15" data-dur="0.7" d="M130 20 L215 52 L215 120 C 215 175, 175 210, 130 230 C 85 210, 45 175, 45 120 L45 52 Z"/><path class="warm" pathLength="1" data-at="0.8" data-dur="0.4" d="M92 125 L120 153 L172 98"/></svg>
+<div class="when">1 July 2027</div>
+<div class="topic">Provider registration</div>
+<div class="body cap"><div class="p"><span data-at="0.75">More</span> <span data-at="0.85">providers</span> <span data-at="0.95">of</span> <span data-at="1.05">higher-risk</span> <span data-at="1.15">supports,</span> <span data-at="1.25">like</span> <span data-at="1.35">personal</span> <span data-at="1.45">care,</span> <span data-at="1.55">must</span> <span data-at="1.65">be</span> <span class="hl" data-at="1.75">registered.</span></div><div class="p"><span data-at="2.20">For</span> <span data-at="2.30">lower-risk</span> <span data-at="2.40">supports,</span> <span data-at="2.50">you</span> <span data-at="2.60">can</span> <span data-at="2.70">still</span> <span data-at="2.80">choose</span> <span data-at="2.90">an</span> <span data-at="3.00">unregistered</span> <span data-at="3.10">provider.</span></div></div>
+<script type="module">
+  import { words, draw, light, fontsReady } from "./fx.js";
+  import { timeline } from "./date.js";
+  const bg = document.querySelector(".bg"), body = document.querySelector(".body"), icon = document.querySelector(".icon");
+  const tl = timeline(document.querySelector(".tl"), 3);
+  window.film = {
+    duration: 6.5,
+    ready: fontsReady(),
+    frame(t) { light(bg, t, 6.5); tl(t); draw(icon, t); words(body, t); },
+  };
+</script>
+</body>
+</html>

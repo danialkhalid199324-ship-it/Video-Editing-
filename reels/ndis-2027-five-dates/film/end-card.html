@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fx.css">
+<style>
+  .title { position: absolute; left: 40px; width: 1000px; top: 790px; text-align: center; white-space: nowrap;
+    font: 900 74px/1.2 "Montserrat"; color: #ffffff; letter-spacing: -0.02em; }
+  .title span { display: inline-block; opacity: 0; }
+  .title .o { color: #ff9f1c; }
+  .series { position: absolute; left: 110px; width: 860px; top: 1180px; text-align: center; font: 700 40px/1 "Inter"; letter-spacing: 0.22em; color: #c9bcff; opacity: 0; }
+  .rule { position: absolute; left: 390px; top: 1130px; width: 300px; height: 7px; border-radius: 4px; background: #ff9f1c; transform-origin: 0 50%; transform: scaleX(0); }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="title"><span data-at="0.05">Save</span> <span data-at="0.15">the</span> <span class="o" data-at="0.25">dates.</span><br><span data-at="0.45">One</span> <span data-at="0.52">step</span> <span data-at="0.59">at</span> <span data-at="0.66">a</span> <span class="o" data-at="0.73">time.</span></div>
+<div class="rule"></div>
+<div class="series">FOUNDER NOTES · #2</div>
+<script type="module">
+  import { words, light, prog, easeOut, fontsReady } from "./fx.js";
+  const bg = document.querySelector(".bg"), title = document.querySelector(".title"), rule = document.querySelector(".rule"), series = document.querySelector(".series");
+  window.film = {
+    duration: 1.8,
+    ready: fontsReady(),
+    frame(t) {
+      light(bg, t, 1.8);
+      words(title, t);
+      rule.style.transform = `scaleX(${easeOut(prog(t, 0.85, 0.4))})`;
+      series.style.opacity = easeOut(prog(t, 1.05, 0.35));
+    },
+  };
+</script>
+</body>
+</html>

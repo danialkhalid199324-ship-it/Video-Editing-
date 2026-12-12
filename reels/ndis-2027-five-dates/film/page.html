@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fx.css">
+<style>
+  .desk { position: absolute; inset: 0; background: #1b1440; }
+  .paper { position: absolute; left: 90px; top: 230px; width: 900px; height: 900px; border-radius: 10px;
+    background: linear-gradient(100deg, #fff7ea 0%, #f6ecdc 55%, #e7d9c3 100%); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); }
+  .sidelight { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(90% 60% at 0% 35%, rgba(150, 110, 255, 0.22), rgba(150, 110, 255, 0) 65%); }
+  .hand { position: absolute; left: 150px; white-space: nowrap; font: 700 60px/1 "Caveat"; color: #23201f; clip-path: inset(0 100% 0 0); }
+  .hand .d { color: #5a33d6; }
+  .title { left: 0; width: 1080px; text-align: center; top: 300px; font-size: 76px; }
+  .title .txt { display: inline-block; }
+  svg.ink { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; pointer-events: none; }
+  .ink path { fill: none; stroke: #23201f; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .pen { position: absolute; left: 0; top: 0; width: 70px; height: 420px; opacity: 0; }
+  .cap { top: 1200px; }
+</style>
+</head>
+<body>
+<div class="desk"></div>
+<div class="paper"></div>
+<div class="hand title" id="h0"><span class="txt">Dates to know</span></div>
+<svg class="ink" aria-hidden="true"><path id="u" pathLength="1" d="M360 392 C 450 386, 620 396, 720 389"/></svg>
+<div class="hand" id="h1" style="top:470px"><span class="txt"><span class="d">1 Feb 2027</span> · renewed plans</span></div>
+<div class="hand" id="h2" style="top:600px"><span class="txt"><span class="d">1 Apr 2027</span> · new planning</span></div>
+<div class="hand" id="h3" style="top:730px"><span class="txt"><span class="d">1 Jul 2027</span> · registration</span></div>
+<div class="hand" id="h4" style="top:860px"><span class="txt"><span class="d">1 Oct 2027</span> · plan manager panel</span></div>
+<div class="hand" id="h5" style="top:990px"><span class="txt"><span class="d">1 Jan 2028</span> · eligibility</span></div>
+<svg class="pen" viewBox="0 0 70 420" aria-hidden="true">
+  <path d="M6 410 L22 340 L48 340 L64 410 Z" fill="#2b2b2e"/>
+  <rect x="20" y="40" width="30" height="300" rx="8" fill="#3b3f46"/>
+  <rect x="20" y="40" width="30" height="40" rx="8" fill="#ff9f1c"/>
+</svg>
+<div class="sidelight"></div>
+<div class="cap"><span data-at="3.1">Save</span> <span data-at="3.22">the</span> <span class="hl" data-at="3.34">dates.</span> <span data-at="3.7">Check</span> <span data-at="3.82">your</span> <span data-at="3.94">plan's</span> <span data-at="4.06">reassessment</span> <span data-at="4.18">date.</span></div>
+<script type="module">
+  import { prog, easeOut, easeInOut, words, fontsReady } from "./fx.js";
+  const $ = (s) => document.querySelector(s);
+  const pen = $(".pen"), cap = $(".cap"), u = $("#u");
+  // when each line is written (page time): the heading, then five dates
+  const W = [[0.1, 0.6], [0.95, 0.5], [1.5, 0.5], [2.05, 0.5], [2.6, 0.6], [3.25, 0.5]];
+  const lines = [0, 1, 2, 3, 4, 5].map((i) => $("#h" + i));
+  let geo = null; // text boxes, measured once the fonts are in
+  const measure = () => lines.map((el) => { const r = el.querySelector(".txt").getBoundingClientRect(); return { x: r.left, w: r.width, y: r.top + 52 }; });
+  const tip = (x, y) => { pen.style.transform = `translate(${x - 6}px, ${y - 410}px) rotate(18deg)`; };
+  window.film = {
+    duration: 5.4,
+    ready: fontsReady().then(() => { geo = measure(); }),
+    frame(t) {
+      geo = geo || measure();
+      let x = geo[0].x, y = geo[0].y, show = 1;
+      lines.forEach((el, i) => {
+        const p = prog(t, ...W[i]);
+        const g = geo[i], cut = 100 - 100 * ((g.x - el.getBoundingClientRect().left + g.w * p) / el.getBoundingClientRect().width);
+        el.style.clipPath = p >= 1 ? "none" : `inset(0 ${Math.max(0, cut)}% 0 0)`;
+        if (t >= W[i][0] - 0.25) { x = g.x + g.w * p; y = g.y + 6 * Math.sin(p * 40); }
+      });
+      u.style.strokeDashoffset = 1 - easeOut(prog(t, 0.72, 0.2));
+      const end = W[5][0] + W[5][1];
+      if (t > end) { const p = easeOut(prog(t, end, 0.5)); x += 60 * p; y += 200 * p; show = 1 - p; }
+      pen.style.opacity = Math.min(1, prog(t, 0, 0.12)) * show;
+      tip(x, y);
+      words(cap, t);
+    },
+  };
+</script>
+</body>
+</html>
