@@ -1,4 +1,4 @@
-# Founder Notes #2 — post content
+# Founder Notes #1 — post content
 
 ## Cover text
 NDIS changes: the 5 dates to know

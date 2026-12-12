@@ -1,6 +1,6 @@
-# Founder Notes #2 — NDIS changes: the 5 dates to know
+# Founder Notes #1 — NDIS changes: the 5 dates to know
 
-Rendered: `exports/founder-notes-02-ndis-5-dates-9x16.mp4` (49.5 s, 1080 × 1920, 30 fps, −16 LUFS).
+Rendered: `exports/founder-notes-01-ndis-5-dates-9x16.mp4` (49.5 s, 1080 × 1920, 30 fps, −16 LUFS).
 Built to the Founder Notes brand kit (`brand/founder-notes/`): text-led, no voice, no company names, every word on screen.
 
 | Time | Scene | On screen |
@@ -14,7 +14,7 @@ Built to the Founder Notes brand kit (`brand/founder-notes/`): text-led, no voic
 | 35.9–38.9 | Statement (sunrise) | It's a lot. You don't have to work it all out today. |
 | 38.9–42.3 | Statement (envelope) | The NDIA says it will let you know before any changes happen. |
 | 42.3–47.7 | Handwritten page | "Dates to know" and the five dates written by hand · Save the **dates.** Check your plan's reassessment date. |
-| 47.7–49.5 | End card | Save the **dates.** / One step at a **time.** · FOUNDER NOTES · #2 |
+| 47.7–49.5 | End card | Save the **dates.** / One step at a **time.** · FOUNDER NOTES · #1 |
 
 Sound: "Sparse felt piano return" (OpenFilm library, free to use) at a low level, two soft CC0 pen recordings under the page.
 
