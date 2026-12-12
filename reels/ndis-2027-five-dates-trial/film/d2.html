@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="date.css">
+</head>
+<body>
+<div class="bg"></div>
+<!-- date 2 of 5: the timeline at the top moves one stop each scene -->
+<div class="tl"><div class="track"></div><div class="fill"></div></div>
+<svg class="icon" viewBox="0 0 260 260" aria-hidden="true"><rect pathLength="1" data-at="0.15" data-dur="0.6" x="55" y="40" width="150" height="185" rx="18"/><path pathLength="1" data-at="0.4" data-dur="0.3" d="M100 40 L100 25 L160 25 L160 40"/><path pathLength="1" data-at="0.55" data-dur="0.35" d="M120 95 L180 95 M120 140 L180 140 M120 185 L165 185"/><path class="warm" pathLength="1" data-at="0.8" data-dur="0.4" d="M80 95 L90 105 L105 85 M80 140 L90 150 L105 130"/></svg>
+<div class="when">1 April 2027</div>
+<div class="topic">A new way of planning</div>
+<div class="body cap"><div class="p"><span data-at="0.75">A</span> <span data-at="0.85">support</span> <span data-at="0.95">needs</span> <span data-at="1.05">assessment</span> <span data-at="1.15">will</span> <span data-at="1.25">help</span> <span data-at="1.35">set</span> <span data-at="1.45">your</span> <span class="hl" data-at="1.55">budget.</span></div><div class="p"><span data-at="2.00">Adults</span> <span data-at="2.10">move</span> <span data-at="2.20">across</span> <span data-at="2.30">gradually,</span> <span data-at="2.40">through</span> <span data-at="2.50">to</span> <span data-at="2.60">the</span> <span data-at="2.70">end</span> <span data-at="2.80">of</span> <span data-at="2.90">2030.</span></div></div>
+<script type="module">
+  import { words, draw, light, fontsReady } from "./fx.js";
+  import { timeline } from "./date.js";
+  const bg = document.querySelector(".bg"), body = document.querySelector(".body"), icon = document.querySelector(".icon");
+  const tl = timeline(document.querySelector(".tl"), 2);
+  window.film = {
+    duration: 6.5,
+    ready: fontsReady(),
+    frame(t) { light(bg, t, 6.5); tl(t); draw(icon, t); words(body, t); },
+  };
+</script>
+</body>
+</html>
