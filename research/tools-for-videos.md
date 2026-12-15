@@ -1,7 +1,8 @@
 # Tools to help make the videos
 
 The owner's shortlist (from a reel of free alternatives to paid apps), mapped to where each helps in the video
-workflow. Nothing here is installed yet: each step needs the owner's go-ahead. This cloud session has no screen,
+workflow. Local speech-to-text is installed in the session; Cap, OpenWhispr and AppFlowy are approved for the Mac
+(`research/mac-setup-video-tools.md`). The rest wait for a specific job. This cloud session has no screen,
 microphone or GPU, and its apps can't be reached from outside, so desktop and server apps run on the owner's Mac or
 a server.
 
@@ -16,4 +17,4 @@ a server.
 | Record | Cal.diy (github.com/calcom/cal.diy) | Booking filming or interview slots | Server | Skip for video work |
 | Edit | Open Higgsfield (github.com/wide-trace/open-higgsfield) | AI images/clips for B-roll | Needs AI-provider keys (paid) | Hold: approved styles avoid stock/AI B-roll; use only per job with approval |
 | Edit | VoiceStudio (github.com/debpalash/VoiceStudio) | Voiceover / dubbing | Needs a GPU | Hold: never clone or generate the owner's voice; only a non-owner narrator, with approval |
-| Edit (in session) | Local speech-to-text (whisper.cpp or WhisperX, not on the list) | Captions timed word by word to the owner's speech, without uploading audio | This session | Proposed: needs approval to install |
+| Edit (in session) | Local speech-to-text (whisper.cpp or WhisperX, not on the list) | Captions timed word by word to the owner's speech, without uploading audio | This session | **Installed**: `tools/transcribe.sh` |

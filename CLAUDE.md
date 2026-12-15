@@ -43,6 +43,11 @@ overrides both.
 - Text-led and motion-graphics videos: OpenFilm 0.4.1 (`npx -y openfilm@0.4.1`), as in `reels/*/film/`. Renders at
   1080×1920, 30 fps, loudness −16 LUFS for Founder Notes, and around −14 LUFS for GTA.
 - Footage edits (trim, reframe, captions, loudness): FFmpeg, plus OpenFilm for graphics.
+- Captions timed to speech: `tools/transcribe.sh <video> <out-prefix>` (whisper.cpp, small English model, runs
+  locally, nothing uploaded). It writes a one-word-per-cue SRT plus JSON; correct them against the approved copy.
+  A fresh container rebuilds it with `tools/setup-whisper.sh` (about 2 minutes).
+- On the owner's Mac: Cap (screen recordings), OpenWhispr (dictation), AppFlowy (reel board); see
+  `research/mac-setup-video-tools.md`. Other shortlisted apps: `research/tools-for-videos.md`.
 - OpenFilm needs `NODE_USE_ENV_PROXY=1` for its library, and a Playwright browser folder whose names match the
   versions it expects (symlink them to the builds in `/opt/pw-browsers`).
 - Skills are in `.claude/skills/` (see its README).
