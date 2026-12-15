@@ -11,3 +11,13 @@ sfx-library/recorded/**/*.flac
 openfilm/*/assets/gta-talking-head.mp4
 openfilm/*/.film/
 reels/*/film/.film/
+
+# supplied footage and audio (originals stay out of git)
+incoming/**/*.mp4
+incoming/**/*.mov
+incoming/**/*.m4v
+incoming/**/*.mkv
+incoming/**/*.wav
+incoming/**/*.mp3
+incoming/**/*.m4a
+incoming/**/*.aac
