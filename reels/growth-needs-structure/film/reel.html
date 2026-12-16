@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Cormorant"; font-weight: 600; src: url("assets/CormorantGaramond-600.woff2") format("woff2"); }
+  @font-face { font-family: "Cormorant"; font-weight: 500; src: url("assets/CormorantGaramond-500.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 700; src: url("assets/Inter-700.woff2") format("woff2"); }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #120b06; }
+  /* the room: the cover's own window, wall and desk, with the text removed */
+  .plate { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: url("assets/plate.jpg") center top / 1080px auto no-repeat; transform-origin: 50% 62%; }
+  /* a soft darkening behind the text so ivory stays crisp on the wall */
+  .veil { position: absolute; inset: 0; background: radial-gradient(70% 34% at 52% 36%, rgba(14, 8, 4, 0.55), rgba(14, 8, 4, 0) 75%); }
+  /* text lives on the wall: x 110-900 (clear of the right-hand buttons), y 300-1020 (above the platform caption) */
+  .t { position: absolute; left: 110px; width: 790px; text-align: center; text-wrap: balance;
+    font: 600 92px/1.06 "Cormorant"; color: #f3eadb; letter-spacing: -0.005em; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6); }
+  .t span { display: inline-block; opacity: 0; }
+  .g { color: #cfa96b; }
+  .big { font-size: 112px; }
+  .mid { font-size: 80px; line-height: 1.12; }
+  #s5 { left: 70px; width: 870px; }
+  .list { position: absolute; left: 150px; width: 750px; top: 610px; }
+  .pt { text-wrap: balance; position: relative; padding-left: 64px; margin-bottom: 44px; font: 500 70px/1.08 "Cormorant"; color: #f3eadb; opacity: 0; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6); }
+  .pt::before { content: ""; position: absolute; left: 0; top: 38px; width: 34px; height: 3px; background: #cfa96b; }
+  .series { position: absolute; left: 110px; width: 790px; top: 1010px; text-align: center; font: 700 30px/1 "Inter"; letter-spacing: 0.3em; color: rgba(243, 234, 219, 0.7); opacity: 0; }
+</style>
+</head>
+<body>
+<div class="plate"></div>
+<div class="veil"></div>
+
+<div class="t big" id="s1" style="top:600px"><span data-at="0.3">Last</span> <span data-at="0.45">day</span> <span data-at="0.6">of</span> <span data-at="0.75">the</span> <span data-at="0.9">year.</span></div>
+
+<div class="t mid" id="s2" style="top:470px"><span data-at="3.9">Looking</span> <span data-at="4.05">back,</span> <span data-at="4.4">the</span> <span data-at="4.52">days</span> <span data-at="4.64">I</span> <span data-at="4.76">felt</span> <span data-at="4.9">busiest</span> <span data-at="5.6">weren’t</span> <span data-at="5.75">always</span> <span data-at="5.9">the</span> <span data-at="6.02">days</span> <span data-at="6.14">I</span> <span data-at="6.26">made</span> <span data-at="6.4">progress.</span></div>
+
+<div class="t" id="s3" style="top:600px"><span data-at="10.9">Busy</span> <span data-at="11.05">doesn’t</span> <span data-at="11.2">mean</span> <span class="g" data-at="11.5">strategic.</span></div>
+
+<div class="t" id="s4" style="top:330px"><span data-at="14.9">Growth</span> <span data-at="15.05">needs</span> <span class="g" data-at="15.25">structure:</span></div>
+<div class="list" id="pts">
+  <div class="pt" data-at="16.8">Clear priorities</div>
+  <div class="pt" data-at="20.6">Systems that work without me</div>
+  <div class="pt" data-at="24.4">Time to think, not just react</div>
+</div>
+
+<div class="t mid" id="s5" style="top:430px"><span data-at="29.9">So</span> <span data-at="30.02">my</span> <span data-at="30.14">plan</span> <span data-at="30.26">for</span> <span data-at="30.38">2027</span> <span data-at="30.55">isn’t</span> <span data-at="30.68">to</span> <span data-at="30.8">do</span> <span data-at="30.92">more.</span><br><span data-at="32.4" style="margin-left:0">It’s</span> <span data-at="32.52">to</span> <span data-at="32.64">do</span> <span class="g" data-at="32.8">the</span> <span class="g" data-at="32.92">right</span> <span class="g" data-at="33.04">things,</span>&nbsp;<span data-at="33.4">well.</span></div>
+
+<div class="t" id="s6" style="top:520px"><span data-at="37.4">What’s</span> <span data-at="37.55">one</span> <span data-at="37.7">thing</span> <span data-at="37.85">you’ll</span> <span data-at="38.0">do</span> <span class="g" data-at="38.2">differently</span> <span data-at="38.4">next</span> <span data-at="38.55">year?</span></div>
+<div class="series" id="series">FOUNDER NOTES</div>
+
+<script type="module">
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const prog = (t, a, d) => clamp((t - a) / d);
+  const ease = (p) => 1 - Math.pow(1 - p, 3);
+  const $ = (s) => document.querySelector(s);
+  // each block is on screen from its first word until it leaves (fades 0.35 s before the next block)
+  const blocks = [["#s1", 3.25], ["#s2", 10.25], ["#s3", 14.25], ["#s4", 29.25], ["#pts", 29.25], ["#s5", 36.9], ["#s6", 99]];
+  const plate = $(".plate"), pts = [...document.querySelectorAll(".pt")], series = $("#series");
+  window.film = {
+    duration: 45,
+    ready: document.fonts.ready,
+    frame(t) {
+      // the room breathes: a slow push in, a little more toward the desk while the plan is said
+      const push = 1 + 0.06 * (t / 45) + 0.05 * ease(prog(t, 29.3, 6)) * (1 - ease(prog(t, 36.6, 1.2)));
+      plate.style.transform = `scale(${push})`;
+      document.querySelectorAll("[data-at]").forEach((w) => {
+        const p = ease(prog(t, Number(w.dataset.at), w.classList.contains("pt") ? 0.5 : 0.4));
+        w.style.opacity = p;
+        w.style.transform = `translateY(${(w.classList.contains("pt") ? 26 : 20) * (1 - p)}px)`;
+      });
+      // earlier points step back a little when the next one arrives, so the newest is the focus
+      pts.forEach((el, i) => { const nxt = pts[i + 1]; if (nxt) el.style.opacity = Math.min(Number(el.style.opacity), 1 - 0.3 * ease(prog(t, Number(nxt.dataset.at), 0.5))); });
+      blocks.forEach(([sel, out]) => { const el = $(sel); el.style.filter = ""; el.style.opacity = 1 - ease(prog(t, out, 0.35)); });
+      series.style.opacity = 0.7 * ease(prog(t, 39.4, 0.8));
+    },
+  };
+</script>
+</body>
+</html>
