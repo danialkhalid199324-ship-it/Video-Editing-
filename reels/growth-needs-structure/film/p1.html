@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="date.css">
+</head>
+<body>
+<div class="bg"></div>
+<div class="tl three"><div class="track"></div><div class="fill"></div></div>
+<svg class="icon" viewBox="0 0 260 260" aria-hidden="true"><path pathLength="1" data-at="0.15" data-dur="0.6" d="M130 30 A 100 100 0 1 1 129 30"/><circle pathLength="1" data-at="0.4" data-dur="0.5" cx="130" cy="130" r="60"/><circle class="warm" pathLength="1" data-at="0.7" data-dur="0.35" cx="130" cy="130" r="18"/></svg>
+<div class="point"><span data-at="0.75">Clear</span> <span data-at="0.88">priorities</span></div>
+<script type="module">
+  import { words, draw, light, fontsReady } from "./fx.js";
+  import { steps } from "./steps.js";
+  const bg = document.querySelector(".bg"), pt = document.querySelector(".point"), icon = document.querySelector(".icon");
+  const st = steps(document.querySelector(".tl"), 1);
+  window.film = { duration: 3.8, ready: fontsReady(), frame(t) { light(bg, t, 3.8); st(t); draw(icon, t); words(pt, t); } };
+</script>
+</body>
+</html>

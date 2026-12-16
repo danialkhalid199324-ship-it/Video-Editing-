@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fx.css">
+<style>
+  .icon { top: 430px; width: 320px; height: 320px; }
+  .head { position: absolute; left: 86px; width: 864px; top: 860px; text-align: center; text-wrap: balance;
+    font: 900 104px/1.08 "Montserrat"; color: #ffffff; letter-spacing: -0.015em; }
+  .head .lilac { color: #c9bcff; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<!-- a calendar page, drawn from frame 0 so the cover reads; the last day of the year gets ringed in orange -->
+<svg class="icon" viewBox="0 0 320 320" aria-hidden="true">
+  <rect pathLength="1" x="30" y="60" width="260" height="230" rx="30" style="stroke-dashoffset:0"/>
+  <path pathLength="1" d="M30 120 L290 120 M95 30 L95 85 M225 30 L225 85" style="stroke-dashoffset:0"/>
+  <path pathLength="1" d="M70 165 L100 165 M130 165 L160 165 M190 165 L220 165 M70 205 L100 205 M130 205 L160 205 M190 205 L220 205 M70 245 L100 245 M130 245 L160 245" style="stroke-dashoffset:0;opacity:.55"/>
+  <circle class="warm" pathLength="1" data-at="0.35" data-dur="0.6" cx="235" cy="246" r="26"/>
+</svg>
+<div class="head"><span class="lilac">Last day</span> of the year.</div>
+<script type="module">
+  import { draw, light, fontsReady } from "./fx.js";
+  const bg = document.querySelector(".bg"), icon = document.querySelector(".icon");
+  window.film = { duration: 3.0, ready: fontsReady(), frame(t) { light(bg, t, 3.0); draw(icon, t); } };
+</script>
+</body>
+</html>

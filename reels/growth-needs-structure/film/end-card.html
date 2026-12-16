@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fx.css">
+<style>
+  .title { position: absolute; left: 86px; width: 864px; top: 700px; text-align: center; text-wrap: balance;
+    font: 900 80px/1.15 "Montserrat"; color: #ffffff; letter-spacing: -0.02em; }
+  .title span { display: inline-block; opacity: 0; }
+  .title .o { color: #ff9f1c; }
+  .rule { position: absolute; left: 390px; top: 1080px; width: 300px; height: 7px; border-radius: 4px; background: #ff9f1c; transform-origin: 0 50%; transform: scaleX(0); }
+  .series { position: absolute; left: 110px; width: 860px; top: 1130px; text-align: center; font: 700 40px/1 "Inter"; letter-spacing: 0.22em; color: #c9bcff; opacity: 0; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<!-- the closing question is the end card: complete by 1.1 s, then held so it can be read and answered -->
+<div class="title"><span data-at="0.05">What’s</span> <span data-at="0.18">one</span> <span data-at="0.31">thing</span> <span data-at="0.44">you’ll</span> <span data-at="0.57">do</span> <span class="o" data-at="0.72">differently</span> <span data-at="0.9">next</span> <span data-at="1.03">year?</span></div>
+<div class="rule"></div>
+<div class="series">FOUNDER NOTES · #2</div>
+<script type="module">
+  import { words, light, prog, easeOut, fontsReady } from "./fx.js";
+  const bg = document.querySelector(".bg"), title = document.querySelector(".title"), rule = document.querySelector(".rule"), series = document.querySelector(".series");
+  window.film = { duration: 10, ready: fontsReady(), frame(t) {
+    light(bg, t, 10); words(title, t);
+    rule.style.transform = `scaleX(${easeOut(prog(t, 1.3, 0.4))})`;
+    series.style.opacity = easeOut(prog(t, 1.6, 0.4));
+  } };
+</script>
+</body>
+</html>
